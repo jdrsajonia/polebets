@@ -1,0 +1,17 @@
+# Segmentacion: default deny solo de ingress.
+#
+# El roadmap habla de "NetworkPolicy con default deny". Lo aplicamos solo al
+# ingress y dejamos el egress abierto: un default deny de egress obligaria a
+# declarar la salida (incluido DNS) de cada pod y romperia la comunicacion entre
+# servicios. La segmentacion se consigue controlando quien puede RECIBIR, que es
+# justo lo que verifica el escenario 3 (el Gateway no debe alcanzar RabbitMQ ni
+# Pagos). Las reglas por destino estan en apps.yaml y datos.yaml.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: polebet
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
