@@ -100,10 +100,10 @@ docker compose ps                                  # vacío en el servidor
 ### Etiquetar el nodo servidor
 
 Las bases de datos y todo lo de una sola réplica se fijan a este nodo con la etiqueta
-`polebet.io/role=servidor`:
+`polebet/nodo=servidor` (definida en el contrato, `k8s/README.md`):
 
 ```bash
-kubectl label node <nodo-servidor> polebet.io/role=servidor
+kubectl label node <nodo-servidor> polebet/nodo=servidor
 ```
 
 ---

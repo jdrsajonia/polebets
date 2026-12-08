@@ -34,7 +34,7 @@ spec:
     spec:
       # Fijado al nodo servidor con una etiqueta propia (ver postgres-usuarios.yaml).
       nodeSelector:
-        polebet.io/role: servidor
+        polebet/nodo: servidor
       containers:
         - name: redis
           image: redis:7-alpine

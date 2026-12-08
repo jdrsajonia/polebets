@@ -32,12 +32,12 @@ spec:
       labels:
         app: postgres-usuarios
     spec:
-      # El contrato fija los pods de una sola replica al nodo servidor con
-      # kubernetes.io/hostname. Usamos una etiqueta propia, polebet.io/role, para
-      # no clavar un hostname concreto que aun no esta decidido: el servidor se
-      # marca una vez con `kubectl label node <nodo> polebet.io/role=servidor`.
+      # El contrato fija los pods de una sola replica al nodo servidor. Se usa la
+      # etiqueta polebet/nodo (definida en k8s/README.md) en vez de un hostname
+      # concreto: asi los mismos YAML sirven en el cluster y en el k3s de un nodo.
+      # El servidor se marca con `kubectl label node <nodo> polebet/nodo=servidor`.
       nodeSelector:
-        polebet.io/role: servidor
+        polebet/nodo: servidor
       containers:
         - name: postgres
           image: postgres:17-alpine
