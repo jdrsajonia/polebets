@@ -85,6 +85,18 @@ sudo k3s kubectl get nodes -o wide
 
 El servidor debe salir en `Ready` con su IP `100.x.x.x` en la columna de IP.
 
+### Puertos 80 y 443 libres en el servidor
+
+El ServiceLB de k3s publica el Gateway en el 80 y el 443 del nodo servidor. Si ahí
+sigue levantado el Docker Compose (u otro servidor web), el Gateway no publica. Las
+evidencias en Compose (antes del C2 y del C3) se toman en otra máquina o con k3s
+detenido. Comprobar que están libres:
+
+```bash
+sudo ss -ltnp '( sport = :80 or sport = :443 )'   # no debe listar nada previo a k3s
+docker compose ps                                  # vacío en el servidor
+```
+
 ### Etiquetar el nodo servidor
 
 Las bases de datos y todo lo de una sola réplica se fijan a este nodo con la etiqueta
