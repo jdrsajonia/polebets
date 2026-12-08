@@ -13,12 +13,21 @@ Redis y RabbitMQ. Postgres Pagos va en `k8s/apps/pagos/` (Guillermo).
 Cada Service es headless (`clusterIP: None`): un StatefulSet de una réplica con DNS
 estable. El panel de RabbitMQ (15672) queda en el contenedor pero fuera del Service.
 
+## ConfigMap de init de Mongo
+
+`configmap-mongo-init.sh` crea el ConfigMap `mongo-init` desde `db/mongo/init/`, que el
+StatefulSet de Mongo monta en `/docker-entrypoint-initdb.d`. Sin él Mongo arranca sin
+las colecciones. Se ejecuta antes de aplicar los manifiestos y se reaplica si cambian
+esos archivos:
+
+```bash
+k8s/datos/configmap-mongo-init.sh
+```
+
 ## Dependencias
 
-- **Secrets y ConfigMaps** (`scripts/k8s-secretos.sh`, T4-03): las credenciales se
-  consumen con `envFrom.secretRef` de Secrets homónimos (`postgres-usuarios`, `mongo`,
-  `rabbitmq`), y los scripts de init de Mongo (`db/mongo/init`) desde el ConfigMap
-  `mongo-init`.
+- **Secrets** (`scripts/k8s-secretos.sh`, T4-03): las credenciales se consumen con
+  `envFrom.secretRef` de Secrets homónimos (`postgres-usuarios`, `mongo`, `rabbitmq`).
 - **Etiqueta de nodo** `polebet.io/role=servidor`: las bases se fijan al nodo servidor.
   El contrato usa `kubernetes.io/hostname: <servidor>`; aquí preferimos una etiqueta
   propia para no clavar un hostname que aún no está decidido. Se aplica una vez tras
@@ -30,6 +39,7 @@ estable. El panel de RabbitMQ (15672) queda en el contenedor pero fuera del Serv
 ## Aplicar
 
 ```bash
+k8s/datos/configmap-mongo-init.sh
 kubectl apply -f k8s/datos/
 kubectl get pods -n polebet -l 'app in (postgres-usuarios,mongo,redis,rabbitmq)' -o wide
 ```
