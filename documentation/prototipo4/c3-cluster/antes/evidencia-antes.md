@@ -4,9 +4,8 @@
 
 **Estado capturado:** sistema en Docker Compose, un solo host
 
-> El "antes" del C3 se toma en Compose (como indica el roadmap), en una máquina
-> distinta del servidor de k3s o con k3s detenido, para no chocar con los puertos
-> 80/443 (M7).
+> El "antes" del C3 se toma en Compose, en una máquina distinta del servidor de k3s
+> o con k3s detenido, para no chocar con los puertos 80/443 (M7).
 
 ---
 

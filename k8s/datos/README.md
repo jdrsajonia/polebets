@@ -29,9 +29,8 @@ k8s/datos/configmap-mongo-init.sh
 - **Secrets** (`scripts/k8s-secretos.sh`, T4-03): las credenciales se consumen con
   `envFrom.secretRef` de Secrets homónimos (`postgres-usuarios`, `mongo`, `rabbitmq`).
 - **Etiqueta de nodo** `polebet/nodo=servidor`: las bases se fijan al nodo servidor.
-  La define el contrato (`k8s/README.md`) en vez de un hostname, para que los mismos
-  YAML sirvan en el cluster y en el k3s de un nodo. Se aplica una vez tras crear el
-  cluster:
+  Se usa una etiqueta en vez de un hostname para que los mismos YAML sirvan en el
+  cluster y en el k3s de un nodo. Se aplica una vez tras crear el cluster:
   ```bash
   kubectl label node <nodo-servidor> polebet/nodo=servidor
   ```

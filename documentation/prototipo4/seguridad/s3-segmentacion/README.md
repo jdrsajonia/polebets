@@ -4,9 +4,9 @@
 **Patrón del P3:** Network Segmentation
 **Rama:** `p4/k8s-base`
 
-El enunciado exige que los cinco escenarios del P3 sigan cumpliéndose tras migrar a
-Kubernetes. El S3 solo lleva **evidencia después**: el "antes" es el del P3, congelado
-en el tag `p3-final` ([`documentation/prototipo3/escenario-3-segmentacion/`](../../../prototipo3/escenario-3-segmentacion/README.md)).
+Los cinco escenarios de seguridad del P3 siguen cumpliéndose tras migrar a Kubernetes.
+El S3 solo lleva **evidencia después**: el "antes" es el del P3, congelado en el tag
+`p3-final` ([`documentation/prototipo3/escenario-3-segmentacion/`](../../../prototipo3/escenario-3-segmentacion/README.md)).
 
 ## Qué cambia en Kubernetes
 

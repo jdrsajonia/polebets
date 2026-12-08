@@ -6,7 +6,7 @@
 **Atributos de calidad:** Disponibilidad
 **Rama de trabajo:** `p4/k8s-base`
 
-> Estructura exigida por el roadmap, por separado:
+> Contenido, por separado:
 > 1. El escenario de calidad en sus seis partes (fuente, estímulo, artefacto, entorno, respuesta, medida).
 > 2. El problema de la arquitectura actual, sobre las vistas C&C y de despliegue.
 > 3. Evidencia antes (comandos, salidas).

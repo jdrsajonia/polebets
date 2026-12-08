@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Instala un nodo del cluster k3s del Prototipo 4 (T4-01).
-# Monta la infraestructura; no depende del contrato T4-00.
 #
 # Uso:
 #   Servidor:  ./instalar-nodo.sh servidor
