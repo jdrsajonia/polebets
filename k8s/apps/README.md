@@ -60,7 +60,7 @@ llaves del Secret son los nombres de las variables de entorno** del compose:
 | `pagos-env` | Secret | `DATABASE_URL`, `TOKEN_DESDE_ORQUESTADOR`, `TOKEN_DESDE_MOTOR` | pagos (`apps/pagos/`) | `DATABASE_URL` con `postgres-pagos:5432`; `TOKEN_ORQUESTADOR_PAGOS`; `TOKEN_MOTOR_PAGOS` |
 | `pagos-consumer-env` | Secret | `DATABASE_URL`, `RABBITMQ_URL` | pagos-consumer (`apps/pagos/`) | Igual que en el compose; sin tokens de servicio |
 | `postgres-pagos` | Secret | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | postgres-pagos (`apps/pagos/`) | `PAGOS_DB_USER`, `_PASSWORD`, `_NAME` |
-| `gateway-certs` | Secret | `polebet.crt`, `polebet.key` | gateway, como volumen en `/etc/nginx/certs/` | `services/gateway/certs/` (la CA no entra al cluster) |
+| `gateway-tls` | Secret | `polebet.crt`, `polebet.key` | gateway, como volumen en `/etc/nginx/certs/` | `services/gateway/certs/` (la CA no entra al cluster) |
 
 El Front no lleva secretos. Las variables no secretas de Pagos (`COP_PER_TOKEN`, `EVENT_*`) van en el `env:` de
 su Deployment, como en el resto.

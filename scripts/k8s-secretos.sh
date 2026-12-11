@@ -13,7 +13,7 @@
 #            identidad-privada (Secret) e identidad-publica (ConfigMap)
 #   datos    postgres-usuarios, mongo, rabbitmq
 #   pagos    pagos-env, pagos-consumer-env, postgres-pagos
-#   gateway  gateway-certs (polebet.crt y polebet.key; nunca la CA)
+#   gateway  gateway-tls (polebet.crt y polebet.key; nunca la CA)
 #
 # Uso, desde la raíz del repo (en Windows, con Git Bash):
 #   kubectl apply -f k8s/namespace.yaml          # una vez
@@ -266,7 +266,7 @@ fi
 # certificados y no entra al cluster.
 if quiere gateway; then
     echo "gateway:"
-    secreto_archivos gateway-certs "polebet.crt=$CERT" "polebet.key=$CERT_LLAVE"
+    secreto_archivos gateway-tls "polebet.crt=$CERT" "polebet.key=$CERT_LLAVE"
 fi
 
 echo
