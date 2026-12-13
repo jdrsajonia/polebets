@@ -15,7 +15,7 @@ case "$DURATION" in *m) SEG=$(( ${DURATION%m} * 60 ));; *s) SEG=${DURATION%s};; 
 
 reparto() { # cuenta líneas de acceso por réplica de Pagos durante la prueba
   for p in $(kubectl -n "$NS" get pods -l app=pagos -o name); do
-    n=$(kubectl -n "$NS" logs "$p" -c pagos --since="${SEG}s" 2>/dev/null | grep -c -E "\"(GET|POST) /" || true)
+    n=$(kubectl -n "$NS" logs "$p" -c pagos --since="${SEG}s" 2>/dev/null | grep -E "\"(GET|POST) /" | grep -v "/health" | wc -l || true)
     echo "$p $n"
   done
 }

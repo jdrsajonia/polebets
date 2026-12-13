@@ -4,6 +4,7 @@
 // Uso: k6 run -e BASE_URL=https://IP -e VUS=30 -e DURATION=60s k6-compra-billetera.js
 import http from 'k6/http';
 import { check } from 'k6';
+import { textSummary } from 'https://jslib.k6.io/k6-summary/0.0.2/index.js';
 
 const BASE_URL = __ENV.BASE_URL || 'http://localhost';
 const EMAIL = __ENV.EMAIL || 'jugador@prueba.com';
@@ -60,7 +61,7 @@ export default function (data) {
   check(saldo, { 'billetera 200 o 429': (r) => [200, 429].includes(r.status) });
 }
 
-// p50/p95/p99 de la duración (global y por ruta) al JSON de --summary-export.
+// Resumen estándar de k6 + p50/p95/p99 (global y por ruta).
 export function handleSummary(data) {
   const f = (n) => {
     const m = data.metrics[n];
@@ -72,7 +73,9 @@ export function handleSummary(data) {
     billetera: f('http_req_duration{ruta:billetera}'),
     fallidas: data.metrics.http_req_failed ? data.metrics.http_req_failed.values.rate : null,
   };
-  const res = { stdout: JSON.stringify(out, null, 2) + '\n' };
+  const res = {
+    stdout: textSummary(data, { indent: ' ', enableColors: false }) + '\n' + JSON.stringify(out, null, 2) + '\n',
+  };
   if (__ENV.SUMMARY_OUT) res[__ENV.SUMMARY_OUT] = JSON.stringify(out, null, 2);
   return res;
 }

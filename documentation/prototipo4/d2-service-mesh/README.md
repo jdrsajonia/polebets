@@ -94,7 +94,7 @@ frecuente falsea el reparto y las latencias.
 
 - Antes: reparto desigual entre las 3 réplicas (conexiones keep-alive pegadas), solo la latencia de k6 y el
   `tcpdump` Orquestador → Pagos con JSON y token en claro.
-- Después: cada réplica con 33 % ± 5 %, p95 del salto Orquestador → Pagos en `viz routes`, `SECURED` en
+- Después: reparto más parejo entre réplicas (se reporta tal cual), p95 del salto Orquestador → Pagos en `viz routes`, `SECURED` en
   `viz edges` y `tcpdump` con TLS ilegible. Gateway → servicios sigue sin mTLS.
 
 Si el reparto ya era parejo en el antes, o si la malla agrega latencia, se reporta tal cual. El escenario
