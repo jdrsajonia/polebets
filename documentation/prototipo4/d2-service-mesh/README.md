@@ -71,13 +71,41 @@ mallados el proxy cliente le habla al 4143 del servidor. El arreglo es un archiv
 
 ## Evidencia con PoleBet
 
-Pendiente para el jueves 10 (antes) y el viernes 11 (después, con la malla):
+Scripts en [`antes/`](antes/evidencia.sh) y [`despues/`](despues/evidencia.sh), con la carga de
+[`k6-compra-billetera.js`](k6-compra-billetera.js) (`POST /api/billetera/compras` y `GET /api/billetera`).
+Los scripts no aplican manifiestos; `kubectl apply/label` los corre Daniel. Cada paso queda en
+`salidas/NN-nombre.txt`.
 
-- `antes/`: k6 sobre compra y billetera con `kubectl scale deploy pagos --replicas=3`,
-  peticiones por réplica en `kubectl logs`, p95 de k6, `kubectl top pod` y `tcpdump` Orquestador → Pagos en claro.
-- `despues/`: `linkerd check` y `linkerd check --proxy -n polebet`, la misma prueba de k6,
-  `linkerd viz stat pod -n polebet -l app=pagos`, `linkerd viz stat deploy`, `linkerd viz routes`,
-  `linkerd viz edges` con mTLS y el mismo `tcpdump`, ahora cifrado.
+**Orden**
+
+1. **Antes** (Deployments sin inyectar, Pagos en 3 réplicas, NetworkPolicy del S3):
+   `BASE_URL=https://<IP> bash documentation/prototipo4/d2-service-mesh/antes/evidencia.sh`
+2. Instalar Linkerd según [`k8s/linkerd/README.md`](../../../k8s/linkerd/README.md), aplicar las anotaciones
+   y reiniciar: `kubectl -n polebet rollout restart deploy orquestador usuarios motor pagos admin`.
+3. **Después**: `BASE_URL=https://<IP> bash documentation/prototipo4/d2-service-mesh/despues/evidencia.sh`
+
+`VUS` (30) y `DURATION` (60s) se cambian por variable de entorno y deben ser iguales en las dos corridas.
+
+**Rate limit del S5.** Durante la prueba hay que subir el límite del Gateway (zona `api_req`), como dice el
+roadmap, para medir Pagos y no el limitador. El script acepta 429 como respuesta válida, pero un 429
+frecuente falsea el reparto y las latencias.
+
+**Qué se espera ver**
+
+- Antes: reparto desigual entre las 3 réplicas (conexiones keep-alive pegadas), solo la latencia de k6 y el
+  `tcpdump` Orquestador → Pagos con JSON y token en claro.
+- Después: cada réplica con 33 % ± 5 %, p95 del salto Orquestador → Pagos en `viz routes`, `SECURED` en
+  `viz edges` y `tcpdump` con TLS ilegible. Gateway → servicios sigue sin mTLS.
 
 Si el reparto ya era parejo en el antes, o si la malla agrega latencia, se reporta tal cual. El escenario
-se sostiene entonces en las métricas por salto, que antes no existían.
+se sostiene entonces en las métricas por salto, que antes no existían, y en el mTLS.
+
+## Qué cambia en las vistas
+
+- **C&C (Guillermo):** un sidecar (`linkerd-proxy`) en cada conector entre servicios de aplicación, que aporta
+  reparto por petición (EWMA), métricas y mTLS, más el plano de control de Linkerd. La arista
+  Gateway → servicios queda sin mTLS.
+- **Despliegue (Tomás):** namespaces `linkerd` y `linkerd-viz`; contenedor `linkerd-proxy` en orquestador,
+  usuarios, motor, pagos y admin. Sin sidecar: gateway, front, ingestor, pagos-consumer, bases y RabbitMQ.
+- **Capas (Iván):** la malla es infraestructura transversal, por debajo de la comunicación de cada servicio.
+- **Descomposición (Iván):** sin módulos nuevos; los reintentos siguen en el código.
