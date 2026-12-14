@@ -51,4 +51,4 @@ En ≤ 5 s las apuestas pasan a `won`/`lost`, el ganador recibe sus tokens y el 
 
 ## Historia
 - Este worker es el único que liquida. El del P1 (`internal/liquidacion`, mercados
-  de Mongo) se retiró (ver [`limpieza-prototipo-1.md`](limpieza-prototipo-1.md)).
+  de Mongo) se retiró (ver [`limpieza-prototipo-1.md`](../prototipo1/limpieza-prototipo-1.md)).

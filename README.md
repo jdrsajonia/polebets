@@ -13,8 +13,8 @@ Python, TypeScript, C# y Rust).
 > [Prototipo 3](#prototipo-3-escenarios-de-seguridad)). Numeración de historias:
 > **HU-NN** es del Prototipo 1 y **HU2-NN** del Prototipo 2. El código heredado del P1
 > se retiró; el registro está en
-> [`documentation/limpieza-prototipo-1.md`](documentation/limpieza-prototipo-1.md)
-> y la documentación histórica en [`documentation/p1/`](documentation/p1/README.md).
+> [`documentation/prototipo1/limpieza-prototipo-1.md`](documentation/prototipo1/limpieza-prototipo-1.md)
+> y la documentación histórica en [`documentation/prototipo1/`](documentation/prototipo1/README.md).
 
 ## Arquitectura (Vista C&C)
 
@@ -235,6 +235,6 @@ consultado:
 
 - Modelo de datos: [`documentation/modelo-datos-p2.pdf`](documentation/modelo-datos-p2.pdf)
 - Contrato del Orquestador: [`documentation/orquestador-api.md`](documentation/orquestador-api.md)
-- Una ficha por historia del P2: `documentation/hu2-*.md`
+- Una ficha por historia del P2: `documentation/prototipo2/hu2-*.md`
 - Escenarios del P3: [`documentation/prototipo3/`](documentation/prototipo3/)
-- Material histórico del P1: [`documentation/p1/`](documentation/p1/README.md)
+- Material histórico del P1: [`documentation/prototipo1/`](documentation/prototipo1/README.md)

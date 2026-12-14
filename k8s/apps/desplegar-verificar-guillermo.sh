@@ -39,7 +39,7 @@ SALTAR_C1="${SALTAR_C1:-0}"
 
 # Carpeta de evidencia con marca de tiempo (fuera de git: va a documentation/).
 SELLO="$(date +%Y%m%d-%H%M%S)"
-OUT="documentation/prototipo4/evidencia-despliegue/$SELLO"
+OUT="documentation/prototipo4/despliegue-k8s/evidencia/$SELLO"
 mkdir -p "$OUT"
 
 # --- utilidades -------------------------------------------------------------
@@ -173,7 +173,7 @@ fi
 azul "Listo"
 echo "Evidencia guardada en: $OUT"
 echo "Contrastar con lo esperado en:"
-echo "  documentation/prototipo4/gateway-prueba-local.md"
+echo "  documentation/prototipo4/despliegue-k8s/gateway-prueba-local.md"
 echo "  documentation/prototipo4/c1-hot-spare/README.md (y despues/)"
 echo
 echo "Nota: /docs da 404 solo con la imagen de Pagos republicada tras el merge;"
