@@ -457,6 +457,26 @@ prueba 1 sobre los manifiestos (todo `ClusterIP`, sin `hostPort` ni `hostNetwork
 que en el cluster vivo `linkerd` y `linkerd-viz` no exponen nada. Las demás
 pruebas quedan listas para el PC1.
 
+## Resultado en el cluster del equipo (13 dic, con Linkerd instalado)
+
+| Prueba | Resultado | Captura |
+|---|---|---|
+| 1. Solo el Gateway sale del cluster | Único `LoadBalancer`: `polebet/gateway` (80 y 443, `externalTrafficPolicy: Local`). Ningún `NodePort`. Solo los `svclb-gateway-*` tienen `hostPort` (80 y 443). `gateway-interno` es `ClusterIP` 8080. Los Services de `linkerd-viz` son `ClusterIP` | `pc2b-01` |
+| 2. Desde fuera solo responden 80 y 443 | Desde otra máquina de la tailnet: 80 y 443 abiertos y el resto cerrado (8080, 8003, 8081, 8001, 8000, 3000, 5432, 5672, 15672, 6379, 27017). Abiertos además 6443 y 10250 (k3s, límite documentado) | `pc2b-02` |
+| 3. Admin por el Gateway | `GET /api/admin/health` por `https://100.77.200.64` con `--cacert` da 200; sin la CA, `curl` da exit 60 | `pc2b-03` |
+| 4. Login, carreras y consultas | Login con la clave del Secret `usuarios-env`; `carreras` 200 y `resumen_financiero` 200 | `pc2b-04` |
+| 5. Sin mapa de la API ni versión | `docs`, `redoc` y `openapi.json` dan 404; `Server: nginx` sin versión; 80 redirige con 301; `server_tokens off;` en `nginx -T` | `pc2b-05` |
+| 6. Admin no alcanzable desde un pod | `front` no llega a `admin:8003` (timeout, `exit=1`); el Gateway sí (200); por `gateway-interno:8080/api/admin/health` da 401 | `pc2b-06` |
+| 7. La CLI solo por el Gateway | La CLI entra por `https://100.77.200.64/api/admin` con la CA y carga el resumen financiero; un jugador es rechazado | `pc2b-07` |
+| 8. Después de la malla | Admin con `linkerd-init` y `linkerd-proxy`; el Gateway sin sidecar; los Services no cambian | `pc2b-08` |
+
+**Pendientes del Gateway (revisados en vivo):** el Service `gateway` es `LoadBalancer` con solo 80 y 443 y `externalTrafficPolicy: Local`;
+`gateway-interno` es `ClusterIP` 8080; `endurecimiento.conf` sí entra (`server_tokens off;`); en `/etc/nginx/certs` solo hay `polebet.crt` y
+`polebet.key` (nunca `ca.key` ni `ca.crt`); el pod del Gateway no tiene `hostNetwork` ni `hostPort`.
+
+**Contraejemplos del roadmap revisados:** ningún otro Service `NodePort` o `LoadBalancer`; el 8080 del Gateway no está publicado; el dashboard
+de Linkerd Viz solo se abrió con `port-forward` local y se cerró; el 6443 de k3s queda abierto en la tailnet (límite documentado).
+
 ## Estado de las capturas (13 dic, cluster k3s del equipo)
 
 - **PC2 (service-mesh):** `pc2b-01` a `pc2b-06` y `pc2b-08`, corridas contra el cluster con Linkerd instalado. Las pruebas
