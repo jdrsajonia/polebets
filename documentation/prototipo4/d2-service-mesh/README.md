@@ -78,6 +78,10 @@ Los scripts no aplican manifiestos; `kubectl apply/label` los corre Daniel. Cada
 
 **Orden**
 
+0. **Preparar la prueba.** Registrar un jugador de prueba (`POST /api/registro` por el Gateway, por ejemplo
+   `d2-antes@prueba.co`) y pasar `EMAIL`/`PASSWORD` a los scripts; el login de k6 falla (401) si el usuario no existe.
+   Subir la zona `api_req` del S5 en el ConfigMap `gateway-nginx` (de 50 a 5000 r/s), reiniciar el Gateway y devolverla al terminar.
+   Necesitan `k6` y, para el "después", el CLI `linkerd` edge-26.12.1.
 1. **Antes** (Deployments sin inyectar, Pagos en 3 réplicas, NetworkPolicy del S3):
    `BASE_URL=https://<IP> bash documentation/prototipo4/d2-service-mesh/antes/evidencia.sh`
 2. Instalar Linkerd según [`k8s/linkerd/README.md`](../../../k8s/linkerd/README.md), aplicar las anotaciones
@@ -140,6 +144,14 @@ dibujadas a partir de la salida real de cada comando, no son capturas de pantall
 están en [`../t4-14-performance/`](../t4-14-performance/README.md).
 
 ![Viz: Pagos](img/viz-02-pagos.png)
+
+## Los tokens del escenario 4 se quedan (T4-13.4)
+
+La malla no reemplaza los tokens de servicio del escenario 4 del P3. mTLS autentica **pods** (identidad de la cuenta de servicio) y
+cifra el salto; el token `X-Internal-Service-Token` autoriza **qué servicio puede llamar qué endpoint** (por ejemplo, solo el
+Orquestador y el Motor llaman a `/internal/*` de Pagos). Son dos capas distintas, así que se mantienen las dos. Evidencia en el cluster:
+sin malla, el `tcpdump` Orquestador → Pagos mostraba el JSON y el token legibles (`antes/salidas/05-tcpdump.txt`); con malla ya no se ve
+nada en claro (`despues/salidas/06-tcpdump.txt`), pero Pagos sigue exigiendo el token (sin él responde 401, comprobado desde el pod del Orquestador). Pendiente de confirmar con William (T4-13.4).
 
 ## Qué cambia en las vistas
 
