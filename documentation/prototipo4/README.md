@@ -36,4 +36,4 @@ Solo llevan evidencia después. El antes es el del P3, congelado en el tag
 |---|---|
 | [`t4-14-performance/`](t4-14-performance/README.md) | Pruebas de desempeño con todo integrado (Michael y Daniel) |
 | [`despliegue-k8s/`](despliegue-k8s/README.md) | Prueba local del Gateway y salidas del script de verificación del despliegue (Guillermo) |
-| [`vistas/`](vistas/vista-cyc.md) | Vista C&C (Guillermo). Los diagramas `.drawio` de las demás vistas están en el Drive del equipo |
+| [`vistas/`](vistas/README.md) | Vista C&C (Guillermo) y vista de despliegue (Tomás) |
