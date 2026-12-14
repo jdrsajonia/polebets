@@ -6,7 +6,7 @@ navegador: lo llaman el Orquestador y el Motor por las rutas `/internal/*`.
 Las cuentas, el login y el JWT viven en Usuarios.
 
 Modelo de datos: `documentation/modelo-datos-p2.pdf` (el del prototipo 1 queda
-en `documentation/p1/modelo-datos-pagos-p1.pdf`).
+en `documentation/prototipo1/modelo-datos-pagos-p1.pdf`).
 
 ## Estructura
 
@@ -90,7 +90,7 @@ Un jugador sin actividad recibe listas vacías, no 404. Las usa la página SSR
 | `GET /internal/events/{id}/registrations/{user_id}` | Orquestador | ¿está inscrito? (404 = no) |
 | `POST /internal/events/{id}/start` | Motor | largada: cierra inscripciones; con pocos inscritos devuelve el `buy_in` |
 
-Respuestas y reglas en `documentation/hu2-06-inscripcion-evento.md`.
+Respuestas y reglas en `documentation/prototipo2/hu2-06-inscripcion-evento.md`.
 
 ## Apuestas individuales (Motor → Pagos)
 
@@ -164,17 +164,17 @@ apuestas **individuales** (tokens); las de torneo mueven fichas y no cuentan.
 apostado y pagado en individual, inscripciones cobradas y devueltas, premios y
 ganancia neta, más lo que sigue en juego (botín y apuestas sin resolver). Sale
 del ledger. Lógica en `app/services/resumen_financiero.py`; detalle en
-`documentation/hu2-20-resumen-financiero.md`.
+`documentation/prototipo2/hu2-20-resumen-financiero.md`.
 
 **Horarios y participación (HU2-22):** ganancia y volumen apostado por franja
 horaria (hora de Colombia) y por vuelta; y, por evento, inscritos, jugadores
 solo individuales, botín y ganancia de cada modo. Lógica en
 `app/services/horarios.py` y `app/services/participacion.py`; detalle en
-`documentation/hu2-22-horarios-participacion.md`.
+`documentation/prototipo2/hu2-22-horarios-participacion.md`.
 
 Lo publica Admin (HU2-18). Lógica del consumidor en `app/consumer.py` y
 `app/services/consulta_handler.py`. Detalle de la rentabilidad en
-`documentation/hu2-21-rentabilidad.md`.
+`documentation/prototipo2/hu2-21-rentabilidad.md`.
 
 ## Escritura de mercados (HU2-07 y HU2-08, Motor → Pagos)
 
@@ -216,7 +216,7 @@ Lo publica Admin (HU2-18). Lógica del consumidor en `app/consumer.py` y
   `status = finalizado` y `tournament_status = repartido`.
 - Torneo cancelado en la largada: con `players: []` solo finaliza la carrera.
 - Lógica en `app/services/reparto.py` (`calcular_reparto` es una función pura).
-  Detalle en `documentation/hu2-12-reparto-botin.md`.
+  Detalle en `documentation/prototipo2/hu2-12-reparto-botin.md`.
 
 ## Correr
 

@@ -23,7 +23,7 @@ const (
 	PlantillaSafetyCar      = "safety_car"
 )
 
-// Umbrales del catalogo (documentation/hu2-08-apuestas-dinamicas.md).
+// Umbrales del catalogo (documentation/prototipo2/hu2-08-apuestas-dinamicas.md).
 const (
 	umbralAdelantamiento = 1.0 // s: B a menos de esto de A
 	umbralCambioLider    = 1.5 // s: P2 a menos de esto del lider

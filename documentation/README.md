@@ -5,7 +5,7 @@ en el [`README.md`](../README.md) de la raíz; cada servicio documenta su códig
 en `services/<nombre>/README.md`.
 
 Numeración: **HU-NN** son historias del Prototipo 1, **HU2-NN** del Prototipo 2
-y **T2-NN / T3-NN** tareas técnicas del P2 y del P3.
+y **T2-NN / T3-NN / T4-NN** tareas técnicas del P2, el P3 y el P4.
 
 ## Vigente
 
@@ -14,20 +14,20 @@ y **T2-NN / T3-NN** tareas técnicas del P2 y del P3.
 | [`modelo-datos-p2.pdf`](modelo-datos-p2.pdf) / `.png` | Modelo de datos del sistema actual (fuente HTML en `fuentes/`) |
 | [`orquestador-api.md`](orquestador-api.md) | Contrato del API del Orquestador (T2-02) |
 
-### Historias del Prototipo 2
+### Prototipo 2: historias
 
 | Archivo | Historia |
 |---|---|
-| [`hu2-06-inscripcion-evento.md`](hu2-06-inscripcion-evento.md) | Inscripción al torneo (parte Pagos) |
-| [`hu2-07-evento-mercados-estaticos.md`](hu2-07-evento-mercados-estaticos.md) | Evento programado y apuestas estáticas |
-| [`hu2-08-apuestas-dinamicas.md`](hu2-08-apuestas-dinamicas.md) | Apuestas dinámicas |
-| [`hu2-10-liquidacion-individual.md`](hu2-10-liquidacion-individual.md) | Liquidación individual |
-| [`hu2-11-fichas-ranking.md`](hu2-11-fichas-ranking.md) | Fichas y ranking del torneo |
-| [`hu2-12-reparto-botin.md`](hu2-12-reparto-botin.md) | Reparto del botín |
-| [`hu2-14-posiciones-en-vivo.md`](hu2-14-posiciones-en-vivo.md) | Posiciones en vivo |
-| [`hu2-20-resumen-financiero.md`](hu2-20-resumen-financiero.md) | Resumen financiero (consulta del admin) |
-| [`hu2-21-rentabilidad.md`](hu2-21-rentabilidad.md) | Rentabilidad por tipo y plantilla (consulta del admin) |
-| [`hu2-22-horarios-participacion.md`](hu2-22-horarios-participacion.md) | Horarios y participación por modo (consulta del admin) |
+| [`prototipo2/hu2-06-inscripcion-evento.md`](prototipo2/hu2-06-inscripcion-evento.md) | Inscripción al torneo (parte Pagos) |
+| [`prototipo2/hu2-07-evento-mercados-estaticos.md`](prototipo2/hu2-07-evento-mercados-estaticos.md) | Evento programado y apuestas estáticas |
+| [`prototipo2/hu2-08-apuestas-dinamicas.md`](prototipo2/hu2-08-apuestas-dinamicas.md) | Apuestas dinámicas |
+| [`prototipo2/hu2-10-liquidacion-individual.md`](prototipo2/hu2-10-liquidacion-individual.md) | Liquidación individual |
+| [`prototipo2/hu2-11-fichas-ranking.md`](prototipo2/hu2-11-fichas-ranking.md) | Fichas y ranking del torneo |
+| [`prototipo2/hu2-12-reparto-botin.md`](prototipo2/hu2-12-reparto-botin.md) | Reparto del botín |
+| [`prototipo2/hu2-14-posiciones-en-vivo.md`](prototipo2/hu2-14-posiciones-en-vivo.md) | Posiciones en vivo |
+| [`prototipo2/hu2-20-resumen-financiero.md`](prototipo2/hu2-20-resumen-financiero.md) | Resumen financiero (consulta del admin) |
+| [`prototipo2/hu2-21-rentabilidad.md`](prototipo2/hu2-21-rentabilidad.md) | Rentabilidad por tipo y plantilla (consulta del admin) |
+| [`prototipo2/hu2-22-horarios-participacion.md`](prototipo2/hu2-22-horarios-participacion.md) | Horarios y participación por modo (consulta del admin) |
 
 Las historias sin ficha propia (HU2-01 a 05, 09, 13, 15 a 19, 23) están
 documentadas en el README del servicio que las implementa.
@@ -46,11 +46,17 @@ seguro, HTTPS) está documentado en
 limiting) en los README del Gateway y de Usuarios, con los resultados de carga
 en [`../resultados/`](../resultados/).
 
+### Prototipo 4: desempeño, confiabilidad e interoperabilidad
+
+Índice de escenarios, dueños y carpetas en
+[`prototipo4/README.md`](prototipo4/README.md): D1, D2, C1 a C4, I1 y los
+cinco escenarios de seguridad del P3 verificados en Kubernetes.
+
 ## Histórico
 
-- [`limpieza-prototipo-1.md`](limpieza-prototipo-1.md): inventario de lo que
+- [`prototipo1/limpieza-prototipo-1.md`](prototipo1/limpieza-prototipo-1.md): inventario de lo que
   quedaba del P1, los problemas de código encontrados al sincronizar la
   documentación y cómo se resolvió cada uno.
 
-- [`p1/`](p1/README.md): documentación del Prototipo 1. No describe el sistema
+- [`prototipo1/`](prototipo1/README.md): documentación del Prototipo 1. No describe el sistema
   actual.

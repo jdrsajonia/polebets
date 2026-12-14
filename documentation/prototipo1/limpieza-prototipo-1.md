@@ -12,7 +12,7 @@ borra, qué se archiva como referencia y qué se renombra.
 **Cerrado.** Todo lo de este inventario se resolvió en dos ramas:
 
 - `docs/sincronizar-documentacion`: documentos del P1 archivados en
-  [`p1/`](p1/README.md), scripts de desarrollo obsoletos borrados (§5) y
+  [`p1/`](README.md), scripts de desarrollo obsoletos borrados (§5) y
   documentación sincronizada con el código.
 - `fix/problemas-verificados`: se retiró el mercado manual del P1 (§1.2, §3.1,
   §4, §7), se unificó la barra de Mi página (§1.1) y se corrigieron los

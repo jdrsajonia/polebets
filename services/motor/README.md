@@ -26,7 +26,7 @@ internal/cierre      # HU2-12: worker que cierra el torneo cuando la carrera ter
 internal/torneos     # HU2-11: GET /internal/torneos/{evento_id}/jugadores/{user_id} (fichas y puesto en vivo)
 ```
 
-**Flujo del P1 retirado.** El mercado manual Sí/No del admin (HU-06 `POST /apuestas`, HU-07 liquidación en Mongo, HU-11 `POST /mercados` y `GET /mercados/actual`) ya no está en el Motor: no tenía camino desde el Gateway. Su documentación queda en [`../../documentation/p1/`](../../documentation/p1/).
+**Flujo del P1 retirado.** El mercado manual Sí/No del admin (HU-06 `POST /apuestas`, HU-07 liquidación en Mongo, HU-11 `POST /mercados` y `GET /mercados/actual`) ya no está en el Motor: no tenía camino desde el Gateway. Su documentación queda en [`../../documentation/prototipo1/`](../../documentation/prototipo1/).
 
 ## Rutas
 
@@ -139,7 +139,7 @@ El `posiciones.Tablero` (HU-05) mantiene en memoria la carrera en curso y el `po
 2. En cada lectura aplica los cambios de posición del tramo y difunde **una** foto con la vuelta actual. Si solo cambió la vuelta, también la difunde.
 3. Con la simulación `en_curso`, si en 5 s no salió ninguna foto, reenvía la actual. Al terminar la carrera la última foto se queda como está.
 
-El detalle y el contrato con el Ingestor están en [`../../documentation/hu2-14-posiciones-en-vivo.md`](../../documentation/hu2-14-posiciones-en-vivo.md).
+El detalle y el contrato con el Ingestor están en [`../../documentation/prototipo2/hu2-14-posiciones-en-vivo.md`](../../documentation/prototipo2/hu2-14-posiciones-en-vivo.md).
 
 Payload de `posiciones`, que también es la respuesta de `GET /posiciones` (sin `emitido_en`):
 
@@ -311,7 +311,7 @@ al dueño, HU-08) trae además `modo: "torneo"`, `fichas_ganadas`, `fichas_perdi
 `fichas_total` y `puesto` en lugar de tokens (RF-17).
 
 Detalle completo, claves de Redis y decisiones en
-[`../../documentation/hu2-11-fichas-ranking.md`](../../documentation/hu2-11-fichas-ranking.md).
+[`../../documentation/prototipo2/hu2-11-fichas-ranking.md`](../../documentation/prototipo2/hu2-11-fichas-ranking.md).
 
 **Cierre del torneo (HU2-12).** `Almacen.CerrarTorneo(evento, pagos)` lee las
 fichas finales de Redis, las envía a Pagos (`POST /internal/events/{id}/close`,
@@ -339,13 +339,13 @@ inscritos) o un Motor sin Redis no tienen fichas: el worker no hace nada.
 terminar la carrera y la paga HU2-10; si la simulación queda `fallida`, la
 estática queda sin resolver y el torneo no se cierra solo. La largada
 (`POST /internal/events/{id}/start` + `InicializarTorneo`) también la hace HU2-07.
-Ver [`../../documentation/hu2-12-reparto-botin.md`](../../documentation/hu2-12-reparto-botin.md).
+Ver [`../../documentation/prototipo2/hu2-12-reparto-botin.md`](../../documentation/prototipo2/hu2-12-reparto-botin.md).
 
 ## Apuestas dinámicas (HU2-08)
 
 `internal/dinamicas` abre solo los mercados de «Sí / No» durante la carrera.
 Catálogo, reglas y justificación en
-[`../../documentation/hu2-08-apuestas-dinamicas.md`](../../documentation/hu2-08-apuestas-dinamicas.md).
+[`../../documentation/prototipo2/hu2-08-apuestas-dinamicas.md`](../../documentation/prototipo2/hu2-08-apuestas-dinamicas.md).
 
 ```
 MongoDB (Ingestor escribe, el Motor solo lee)

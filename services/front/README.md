@@ -35,7 +35,7 @@ src/
   reloj/                  # hora del servidor y formato de las cuentas regresivas
 ```
 
-El flujo del mercado manual del P1 (`mercados/`, `apuestas/` y la herramienta de `/admin`) se quitó: sus rutas (`/api/pagos`, `/api/motor`) ya no existen en el Gateway. Su documentación histórica está en `documentation/p1/`.
+El flujo del mercado manual del P1 (`mercados/`, `apuestas/` y la herramienta de `/admin`) se quitó: sus rutas (`/api/pagos`, `/api/motor`) ya no existen en el Gateway. Su documentación histórica está en `documentation/prototipo1/`.
 
 ## Rutas
 
@@ -173,7 +173,7 @@ Formato de la foto (respuesta del `GET` y `payload` del mensaje; el tipo es `Fot
 }
 ```
 
-`emitido_en` es el momento en que el motor envía el mensaje; con `VITE_SHOW_LATENCY=true` la pantalla muestra cuánto tardó en llegar (RNF-04). `vuelta`, `total_vueltas`, `color_equipo` y `emitido_en` son opcionales. El lado del Motor está en `documentation/hu2-14-posiciones-en-vivo.md`.
+`emitido_en` es el momento en que el motor envía el mensaje; con `VITE_SHOW_LATENCY=true` la pantalla muestra cuánto tardó en llegar (RNF-04). `vuelta`, `total_vueltas`, `color_equipo` y `emitido_en` son opcionales. El lado del Motor está en `documentation/prototipo2/hu2-14-posiciones-en-vivo.md`.
 
 ## Apuestas dinámicas (HU2-08)
 

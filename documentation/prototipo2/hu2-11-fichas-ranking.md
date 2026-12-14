@@ -75,7 +75,7 @@ Detalle en [`hu2-10-liquidacion-individual.md`](hu2-10-liquidacion-individual.md
 
 El worker del P1 (HU-07, `internal/liquidacion`) tenía una rama de torneo que
 nunca corría; se retiró junto con el resto del mercado manual del P1 (ver
-[`limpieza-prototipo-1.md`](limpieza-prototipo-1.md)).
+[`limpieza-prototipo-1.md`](../prototipo1/limpieza-prototipo-1.md)).
 
 Para la página del usuario (HU2-03), el Motor expone
 `GET /internal/torneos/{evento_id}/jugadores/{user_id}` →
@@ -177,7 +177,7 @@ Los consumidores usan interfaces que los adaptadores de `main.go` cumplen con el
    `multiplicador` y `evento_id` en `apuestas_contexto` y
    `Worker.ConLiquidadorTorneo`). Ningún flujo del P2 llegó a escribir esos
    campos, así que la rama nunca corrió, y se retiró con el mercado manual del
-   P1 (ver [`limpieza-prototipo-1.md`](limpieza-prototipo-1.md)). Las apuestas de
+   P1 (ver [`limpieza-prototipo-1.md`](../prototipo1/limpieza-prototipo-1.md)). Las apuestas de
    torneo las liquida el worker de HU2-10.
 
 ## Manejo de errores e idempotencia
