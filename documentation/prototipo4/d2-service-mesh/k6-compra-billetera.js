@@ -18,6 +18,8 @@ export const options = {
   vus: Number(__ENV.VUS || 30),
   duration: __ENV.DURATION || '60s',
   insecureSkipTLSVerify: true,
+  // Sin umbral declarado k6 no crea la submétrica por etiqueta y el resumen por ruta sale null.
+  thresholds: { 'http_req_duration{ruta:compra}': ['max>=0'], 'http_req_duration{ruta:billetera}': ['max>=0'] },
   summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
 };
 

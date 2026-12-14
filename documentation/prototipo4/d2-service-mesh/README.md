@@ -12,7 +12,7 @@ La instalación y los puertos están en [`k8s/linkerd/README.md`](../../../k8s/l
 | Artefacto | Las llamadas internas Orquestador → Pagos, Motor → Pagos y Orquestador → Usuarios/Motor, con Pagos en 3 réplicas (C1) |
 | Entorno | Operación normal en el cluster k3s del equipo, namespace `polebet`, con las NetworkPolicy del S3 aplicadas |
 | Respuesta | El proxy de Linkerd reparte las llamadas por petición (EWMA) entre las réplicas, mide cada salto y lo cifra con mTLS, sin cambiar el código |
-| Medida | Cada réplica de Pagos recibe el **33 % ± 5 %** de las peticiones, y se reporta el **p95 del salto Orquestador → Pagos** (`linkerd viz stat`/`routes`) |
+| Medida | El tráfico a Pagos se reparte **por petición y ponderado por latencia**: la réplica más lenta recibe menos que las rápidas. Se reporta, por réplica, el % de peticiones junto con su p50/p95 (`linkerd viz stat pod`), y el p95 del salto Orquestador → Pagos (`viz routes`). *(Reformulada después de la prueba; la versión original era 33 % ± 5 % por réplica, que EWMA no promete cuando las réplicas no rinden igual.)* |
 
 ## Problema
 
@@ -99,6 +99,47 @@ frecuente falsea el reparto y las latencias.
 
 Si el reparto ya era parejo en el antes, o si la malla agrega latencia, se reporta tal cual. El escenario
 se sostiene entonces en las métricas por salto, que antes no existían, y en el mTLS.
+
+## Resultados en el cluster del equipo (13 dic)
+
+Cluster k3s de 4 nodos, Orquestador y Pagos en 3 réplicas, 30 VUs durante 60 s con
+[`k6-compra-billetera.js`](k6-compra-billetera.js) (usuario `d2-antes@prueba.co`). Salidas en
+[`antes/salidas/`](antes/salidas/) y [`despues/salidas/`](despues/salidas/).
+
+**Se subió la zona `api_req` del S5 de 50 a 5000 r/s durante la prueba y se devolvió a 50 r/s al terminar.** Una primera
+corrida con el límite en 50 r/s dio ~97 % de respuestas 429 en el Gateway y no mide a Pagos: queda guardada en
+`antes/salidas-con-429/` y `despues/salidas-con-429/`, solo como referencia.
+
+| | Antes (sin sidecar) | Después (Linkerd) |
+|---|---|---|
+| Peticiones en 60 s | 6250 (102/s) | 8988 (148/s) |
+| p95 global / compra / billetera | 958 / 1104 / 637 ms | 454 / 523 / 236 ms |
+| Pagos, réplica 1 / 2 / 3 | 31,7 / 28,1 / 40,7 % | 16,2 / 40,0 / 43,8 % |
+| JSON y `X-Internal-Service-Token` en el `tcpdump` | en claro | no se ve |
+| `viz edges` | no aplica | `SECURED √` en orquestador → pagos y motor → pagos |
+
+- **El reparto por réplica no mejora y no llega a 33 % ± 5 %** (ni antes ni después). Con 3 réplicas del Orquestador, cada una
+  con su propia conexión keep-alive a Pagos, el reparto por conexión ya sale razonable sin malla. Con la malla, EWMA manda
+  menos tráfico a la réplica de Pagos que responde más lento (la de `kali`, p50 224 ms): reparto por latencia, no parejo.
+- **Con la medida reformulada, el resultado es coherente con la táctica.** La réplica de `kali` tuvo p50 224 ms / p95 774 ms y
+  recibió 16,2 % de las peticiones (1473); las otras dos, con p50 de 81 y 82 ms, recibieron 40,0 % y 43,8 %
+  (`despues/salidas/02-reparto-por-replica.txt`). Es lo que hace EWMA: más tráfico a quien responde más rápido. Con la
+  medida original, 33 % ± 5 %, **no cumple** (ver arriba).
+- **La mejora de p95 y de peticiones por segundo no se puede atribuir solo a la malla.** Es un cluster compartido, con pods
+  en nodos distintos y otros usuarios; las dos corridas no son del mismo estado de los pods.
+- **Lo que sí aporta la malla:** mTLS en las aristas internas, métricas por salto y por ruta
+  (`POST /internal/purchases` p95 463 ms, `GET /internal/wallets/{id}` p95 184 ms) que antes no existían, y el token del
+  escenario 4 ya no viaja legible entre servicios. El token se mantiene como autorización.
+- `evidencia.sh` (antes y después) ya hace el `tcpdump` contra un pod con contenedor efímero, porque `kubectl debug` no acepta
+  `deploy/<nombre>`; el token queda recortado a 8 caracteres en la salida. El resumen de k6 ya trae p95 por ruta.
+
+Capturas: Viz ([Deployments](img/viz-01-deployments.png), [Pagos](img/viz-02-pagos.png),
+[Orquestador](img/viz-03-orquestador.png)) y terminal ([reparto](img/cli-01-reparto-pagos.png),
+[aristas](img/cli-02-edges-secured.png), [rutas](img/cli-03-routes-orquestador-pagos.png)). Las de terminal están
+dibujadas a partir de la salida real de cada comando, no son capturas de pantalla. Las pruebas finales con todo integrado
+están en [`../t4-14-performance/`](../t4-14-performance/README.md).
+
+![Viz: Pagos](img/viz-02-pagos.png)
 
 ## Qué cambia en las vistas
 

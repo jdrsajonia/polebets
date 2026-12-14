@@ -21,12 +21,18 @@ reparto() { # cuenta líneas de acceso por réplica de Pagos durante la prueba
 }
 
 captura() { # tcpdump Orquestador -> Pagos desde un contenedor efímero (puerto 8000, k8s/apps/pagos/service.yaml)
-  kubectl -n "$NS" debug -i "deploy/orquestador" --image=nicolaka/netshoot --target=orquestador \
-    -- timeout 60 tcpdump -A -c 40 -i any "tcp port 8000" &
-  TD=$!
-  sleep 5
+  # `kubectl debug` no acepta deploy/<nombre> en esta versión: se usa un pod. La salida se lee con
+  # `kubectl logs -c <contenedor efímero>` (con -i se pierde al terminar el contenedor).
+  POD=$(kubectl -n "$NS" get pod -l app=orquestador -o name | head -1)
+  EF="tcpdump-$RANDOM"
+  kubectl -n "$NS" debug "$POD" --image=nicolaka/netshoot --target=orquestador --container="$EF" \
+    -- timeout 45 tcpdump -A -c 60 -i any "tcp port 8000" >/dev/null 2>&1
+  sleep 8
   k6 run --quiet -e BASE_URL="$BASE_URL" -e VUS=2 -e DURATION=15s "$K6" >/dev/null || true
-  wait "$TD" || true
+  for _ in $(seq 1 40); do # espera a que el contenedor efímero termine (puede tardar en bajar la imagen)
+    kubectl -n "$NS" get "$POD" -o jsonpath="{.status.ephemeralContainerStatuses[?(@.name==\"$EF\")].state.terminated.reason}" 2>/dev/null | grep -q . && break; sleep 3
+  done
+  kubectl -n "$NS" logs "$POD" -c "$EF" | sed -E 's/(X-Internal-Service-Token: [0-9a-fA-F]{8})[0-9a-fA-F]+/\1…(recortado)/'
 }
 
 echo "== 1. Pagos con 3 réplicas =="
