@@ -274,7 +274,10 @@ gateway-xxxxx     gateway
 
 Después se repiten las pruebas 2, 3 y 4, que tienen que salir iguales.
 
-No se corrió: el D2 (`p4/service-mesh`) todavía no está mergeado.
+**Fuera del alcance de esta entrega.** No se corrió porque, cuando se tomó la evidencia, el
+D2 (`p4/service-mesh`) no estaba mergeado. El S1 no depende de ella: la rama del D2 no anota el
+Deployment del Gateway, así que la malla no le agrega sidecar. Si se quiere confirmar con la
+malla puesta, basta el comando de arriba.
 
 ---
 
@@ -330,7 +333,7 @@ D1 (#72) y sin la malla del D2.
 | 3. Cookie | Registro `409` (Ana ya existía); login `200` con `set-cookie: session=…; HttpOnly; Max-Age=7200; Path=/; SameSite=lax; Secure` | ![Prueba 3](img/despues-03-cookie-secure.png) |
 | 4. Captura del 443 | Login `200` durante la captura; tcpdump vio 11 paquetes del login hacia el 443 del Gateway y ninguna línea con `password` | ![Prueba 4](img/despues-04-captura-443.png) |
 | 5. Llave de la CA | En `/etc/nginx/certs` solo están `polebet.crt` y `polebet.key`; `gateway-tls` tiene solo esas dos claves y ningún Secret tiene `ca.key` | ![Prueba 5](img/despues-05-sin-llave-ca.png) |
-| 6. Gateway sin sidecar | No se corrió: el D2 no está mergeado | — |
+| 6. Gateway sin sidecar | Fuera del alcance de esta entrega (ver la prueba 6) | — |
 
 **El escenario se cumple en Kubernetes igual que en Compose:** el cliente verifica el Gateway
 con la CA del proyecto, todo el tráfico externo va por TLS 1.3, la cookie nunca viaja por
